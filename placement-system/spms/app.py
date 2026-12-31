@@ -291,9 +291,9 @@ def seed():
     c = connect(); c.executescript(SCHEMA)
     if not c.execute("SELECT 1 FROM admins").fetchone():
         h = hashpw(os.environ.get("ADMIN_PASSWORD") or "demo12345")
-        c.execute("INSERT INTO admins(name,email,password_hash) VALUES('Sample Admin','admin@sample.test',?)", (h,))
+        c.execute("INSERT INTO admins(name,email,password_hash) VALUES('Sample Admin','admin@123',?)", (h,))
         if os.environ.get("SEED_DEMO", "1") == "1":
-            demo = hashpw(os.environ.get("DEMO_PASSWORD") or "demo12345")
+            demo = hashpw(os.environ.get("DEMO_PASSWORD") or "Pass8767")
             for i in range(1, 33):
                 c.execute("INSERT INTO companies VALUES(?,?,?,?,?,?,?)", (i, f"Sample Company {i}", ["Pune","Bengaluru","Hyderabad"][i%3], "IT", "Sample contact", f"hr{i}@sample.test", demo))
             for i in range(1, 19):
