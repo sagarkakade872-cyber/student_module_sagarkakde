@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: placement-system
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --preload app:app
+    envVars:
+      - {key: SECRET_KEY, generateValue: true}
+      - {key: COOKIE_SECURE, value: "1"}
+      - {key: ADMIN_PASSWORD, sync: false}
+      - {key: DEMO_PASSWORD, sync: false}
